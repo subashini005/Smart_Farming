@@ -18,7 +18,8 @@ npm run dev
 ```bash
 cd backend
 npm install
-node server.js
+cp .env.example .env
+npm start
 ```
 
 ### Python backend
@@ -32,6 +33,20 @@ uvicorn main:app --host 0.0.0.0 --port 8001
 - GitHub Pages serves only the built frontend; deploy the Node.js and Python APIs separately.
 - The Node backend uses the port from the `PORT` environment variable.
 - The Python backend should be exposed on the same `PORT` or via a separate process depending on the hosting platform.
+
+## MongoDB setup
+The Node authentication API stores users and OTPs in MongoDB. Configure `MONGODB_URI` in `backend/.env` for local development and in the Node service's environment settings for deployment.
+
+For MongoDB Atlas:
+1. Create a cluster and a database user with a strong password.
+2. Configure Atlas Network Access to allow connections from your backend host. Prefer the host's outbound IP ranges when available.
+3. In Atlas, choose **Connect > Drivers** and copy the Node.js connection string. Replace the password placeholder and include a database name, for example:
+   `mongodb+srv://<db-user>:<url-encoded-password>@<cluster-host>/smart_farming?retryWrites=true&w=majority`
+4. Put the complete URI in `MONGODB_URI`. URL-encode special characters in the database user's password. Never commit the URI or put it in frontend environment variables.
+
+For local development, install/run MongoDB locally and use the example URI in `backend/.env.example` (`mongodb://127.0.0.1:27017/smart_farming`). The backend will not start if `MONGODB_URI` is missing or MongoDB cannot be reached.
+
+Existing Loki JSON files are not automatically imported into MongoDB. New registrations and OTPs are stored in the `users` and `otps` collections; existing accounts need to be migrated separately or registered again.
 
 ## GitHub Pages deployment
 The GitHub Actions workflow builds the frontend with relative asset paths, so it works at the project URL `/Smart_Farming/`.
@@ -47,7 +62,7 @@ The workflow uses those Render URLs as defaults. If your Render service URLs dif
 2. Deploy the two services:
    - `smart-farming-node` using `backend` as `rootDir`, `npm install` and `npm start`.
    - `smart-farming-python` using `backend/Python` as `rootDir`, `pip install -r requirements.txt` and `uvicorn main:app --host 0.0.0.0 --port $PORT`.
-3. Add `EMAIL_USER`, `EMAIL_PASS`, and other required secrets to the Node Render service as environment variables.
+3. Add `MONGODB_URI`, `EMAIL_USER`, and `EMAIL_PASS` to the Node Render service as environment variables. `render.yaml` marks these values as secrets to be entered in Render. For Gmail, `EMAIL_PASS` must be an App Password, not the normal account password.
 
 ## Vercel deployment
 1. Deploy the `frontend` folder to Vercel.

@@ -6,6 +6,13 @@ services:
     rootDir: backend
     buildCommand: npm install
     startCommand: npm start
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
 
   - type: web
     name: smart-farming-python
