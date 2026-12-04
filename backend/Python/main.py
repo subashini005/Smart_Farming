@@ -3,11 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 import os
 import joblib
 import cv2
-from ultralytics import YOLO
 import pandas as pd
 import requests
 import numpy as np
 import uvicorn
+from functools import lru_cache
 
 app = FastAPI()
 
@@ -54,9 +54,13 @@ farm_model = _safe_load(os.path.join(MODEL_DIR, "farm_model.pkl"))
 yield_model = _safe_load(os.path.join(MODEL_DIR, "yield_model.pkl"))
 farm_columns = _safe_load(os.path.join(MODEL_DIR, "farm_columns.pkl"), default=[])
 disease_df = pd.read_csv(os.path.join(DATASET_DIR, "disease_dataset.csv"))
-yolo_model = YOLO(os.path.join(MODEL_DIR, "best.pt"))
-print("YOLO CLASSES:", yolo_model.names)
 WEATHER_API_KEY = "b1babbca861b504e00d5acc0502357a1"
+
+@lru_cache(maxsize=1)
+def get_yolo_model():
+    from ultralytics import YOLO
+
+    return YOLO(os.path.join(MODEL_DIR, "best.pt"))
 
 @app.post("/farm-details")
 async def farm_details(data: dict):
@@ -216,7 +220,7 @@ async def disease_detection(file: UploadFile = File(...)):
     nparr = np.frombuffer(contents, np.uint8)
     image = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
 
-    results = yolo_model.predict(image)
+    results = get_yolo_model().predict(image)
     result = results[0]
 
     class_id = int(result.probs.top1)
