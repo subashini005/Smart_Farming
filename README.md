@@ -25,6 +25,8 @@ npm start
 ### Python backend
 ```bash
 cd backend/Python
+# On Ubuntu/Codespaces, install OpenCV's system library first:
+sudo apt-get update && sudo apt-get install -y libgl1
 pip install -r requirements.txt
 uvicorn main:app --host 0.0.0.0 --port 8001
 ```
