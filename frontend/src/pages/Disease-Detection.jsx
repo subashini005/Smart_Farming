@@ -35,6 +35,7 @@ setResult(res.data)
 }
 catch(err){
     console.error(err)
+    alert(t("serverError"))
 }
 finally{
     setLoading(false)

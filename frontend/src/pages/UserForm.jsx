@@ -18,7 +18,8 @@ export default function FarmDetails() {
     }
     try {
       setLoading(true);
-      const res = await axios.post(`${API}/farm-details`, form);
+      const soilType = ["Loamy", "வண்டல் மண்"].includes(form.soil_type) ? "Loamy" : form.soil_type;
+      const res = await axios.post(`${API}/farm-details`, { ...form, soil_type: soilType });
       setResult(res.data);
     } catch (err) {
       console.error(err);
@@ -33,9 +34,9 @@ export default function FarmDetails() {
       <div className="card">
         <h2 className="title">🌾 {t("farmTitle")}</h2>
         <div className="form-grid">
-          <input placeholder={`${t("district")} (${t("example")}: Salem)`} onChange={e => setForm({ ...form, location: e.target.value })} />
-          <input placeholder={`${t("sowingMonth")} (${t("example")}: June)`} onChange={e => setForm({ ...form, sowing_month: e.target.value })} />
-          <input placeholder={`${t("soilType")} (${t("example")}: Loamy)`} onChange={e => setForm({ ...form, soil_type: e.target.value })} />
+          <input placeholder={`${t("district")} (${t("example")}: ${t("districtExample")})`} onChange={e => setForm({ ...form, location: e.target.value })} />
+          <input placeholder={`${t("sowingMonth")} (${t("example")}: ${t("sowingMonthExample")})`} onChange={e => setForm({ ...form, sowing_month: e.target.value })} />
+          <input placeholder={`${t("soilType")} (${t("example")}: ${t("soilTypeExample")})`} onChange={e => setForm({ ...form, soil_type: e.target.value })} />
           <input type="number" placeholder={`${t("nitrogen")} (${t("unitKgPerAcre")}, ${t("example")}: 80)`} onChange={e => setForm({ ...form, nitrogen: +e.target.value })} />
           <input type="number" placeholder={`${t("phosphorus")} (${t("unitKgPerAcre")}, ${t("example")}: 40)`} onChange={e => setForm({ ...form, phosphorus: +e.target.value })} />
           <input type="number" placeholder={`${t("potassium")} (${t("unitKgPerAcre")}, ${t("example")}: 70)`} onChange={e => setForm({ ...form, potassium: +e.target.value })} />

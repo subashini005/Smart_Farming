@@ -9,7 +9,7 @@ export default function WeatherAdvisory() {
   const [district, setDistrict] = useState("");
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { t, translateBackend } = useLanguage();
+  const { t, translateBackend, toEnglishDistrict } = useLanguage();
 
   const analyzeWeather = async () => {
     if (!district) {
@@ -20,7 +20,7 @@ export default function WeatherAdvisory() {
       setLoading(true);
       setResult(null);
       const res = await axios.post(`${API}/weather-advisory`, {
-        district: district,
+        district: toEnglishDistrict(district.trim()),
       });
       setResult(res.data);
     } catch (err) {
@@ -45,12 +45,12 @@ export default function WeatherAdvisory() {
       )}
       {result && (
         <div className="result-card">
-          <h3>📍 {t("districtResult")}: {result.district}</h3>
+          <h3>📍 {t("districtResult")}: {translateBackend(result.district)}</h3>
           <div className="weather-grid">
-            <p>🌡 <strong>{t("temperature")}:</strong> {result.temperature ?? "N/A"}</p>
-            <p>💧 <strong>{t("humidity")}:</strong> {result.humidity ?? "N/A"}</p>
-            <p>🌧 <strong>{t("rainfall")}:</strong> {result.rainfall ?? "N/A"}</p>
-            <p>💨 <strong>{t("windSpeed")}:</strong> {result.wind_speed ?? "N/A"}</p>
+            <p>🌡 <strong>{t("temperature")}:</strong> {result.temperature ?? t("notAvailable")}</p>
+            <p>💧 <strong>{t("humidity")}:</strong> {result.humidity ?? t("notAvailable")}</p>
+            <p>🌧 <strong>{t("rainfall")}:</strong> {result.rainfall ?? t("notAvailable")}</p>
+            <p>💨 <strong>{t("windSpeed")}:</strong> {result.wind_speed ?? t("notAvailable")}</p>
           </div>
           <br />
           <h3>🌿 {t("riskAnalysis")}</h3>
@@ -68,10 +68,10 @@ export default function WeatherAdvisory() {
                     risk.level === "High" ? "error" : risk.level === "Medium" ? "warning" : "success"
                   }`}
                 >
-                    <h4>{translateBackend(risk.risk_type) || "Risk"}</h4>
-                  <p><strong>{t("riskLevel")}:</strong> {translateBackend(risk.level) || "Unknown"}</p>
-                  <p><strong>{t("impact")}:</strong> {translateBackend(risk.description) || "-"}</p>
-                  <p><strong>{t("prevention")}:</strong> {translateBackend(risk.prevention) || "-"}</p>
+                    <h4>{translateBackend(risk.risk_type) || t("risk")}</h4>
+                  <p><strong>{t("riskLevel")}:</strong> {translateBackend(risk.level) || t("unknown")}</p>
+                  <p><strong>{t("impact")}:</strong> {translateBackend(risk.description) || t("notAvailable")}</p>
+                  <p><strong>{t("prevention")}:</strong> {translateBackend(risk.prevention) || t("notAvailable")}</p>
                 </div>
               );
             })

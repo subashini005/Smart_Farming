@@ -8,7 +8,24 @@ const translations = {
     chooseLanguageHint: "Select a language to continue to your farming dashboard.",
     english: "English",
     tamil: "தமிழ்",
+    useTamil: "Use in Tamil",
+    useEnglish: "Use in English",
     continue: "Continue",
+    brandTagline: "AI AGRICULTURE",
+    fieldIntelligence: "AI FIELD INTELLIGENCE",
+    aiModules: "AI modules",
+    decisionSupport: "Decision support",
+    live: "Live",
+    weatherInsights: "Weather insights",
+    aiServicesOnline: "AI services online",
+    logout: "Log out",
+    goToDashboard: "Go to dashboard",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    farmTools: "FARM TOOLS",
+    toggleDarkMode: "Turn on dark mode",
+    toggleLightMode: "Turn on light mode",
+    farmer: "Farmer",
     dashboard: "Dashboard",
     dashboardHero: "A clearer view of your farm, every day.",
     dashboardIntro: "Turn soil, weather and plant signals into practical next steps.",
@@ -47,6 +64,9 @@ const translations = {
     unitPercent: "%",
     unitAcres: "acres",
     unitPh: "pH",
+    districtExample: "Salem",
+    sowingMonthExample: "June",
+    soilTypeExample: "Loamy",
     growthTitle: "Smart Plant Growth Monitoring",
     daysAfterPlanting: "Days after planting (example: 30)",
     temperature: "Temperature in °C (example: 28)",
@@ -95,6 +115,40 @@ const translations = {
     treatment: "Treatment",
     fertilizer: "Fertilizer",
     organicPrevention: "Organic prevention",
+    login: "Login",
+    email: "Email",
+    password: "Password",
+    forgotPassword: "Forgot Password?",
+    register: "Register",
+    signUp: "Sign Up",
+    username: "Username",
+    verifyOtp: "Verify OTP",
+    enterOtp: "Enter OTP",
+    newPassword: "New Password",
+    forgotPasswordTitle: "Forgot Password",
+    sendOtp: "Send OTP",
+    verify: "Verify",
+    helloWelcome: "Hello, Welcome!",
+    dontHaveAccount: "Don't have an account?",
+    welcomeBack: "Welcome Back!",
+    alreadyHaveAccount: "Already have an account?",
+    fillSignupFields: "Please fill all signup fields",
+    otpSent: "OTP sent to your email",
+    loginSuccess: "Login successful",
+    enterOtpMessage: "Please enter OTP",
+    emailVerified: "Email verified successfully",
+    enterNewPassword: "Please enter new password",
+    passwordReset: "Password reset successful",
+    enterLoginDetails: "Please enter email and password",
+    enterEmail: "Please enter your email",
+    resetOtpSent: "Reset OTP sent to your email",
+    signupFailed: "Signup failed",
+    loginFailed: "Login failed",
+    otpVerificationFailed: "OTP verification failed",
+    forgotPasswordFailed: "Failed to send OTP",
+    notAvailable: "N/A",
+    unknown: "Unknown",
+    risk: "Risk",
     loginRequired: "Please login to continue",
     errorFetchingWeather: "Unable to fetch weather data",
     serverError: "Unable to connect to the server",
@@ -104,9 +158,26 @@ const translations = {
     smartFarming: "ஸ்மார்ட் விவசாய அமைப்பு",
     chooseLanguage: "மொழியைத் தேர்வு செய்யுங்கள்",
     chooseLanguageHint: "விவசாய டாஷ்போர்டுக்குச் செல்ல உங்கள் மொழியைத் தேர்வு செய்யுங்கள்.",
-    english: "English",
+    english: "ஆங்கிலம்",
     tamil: "தமிழ்",
+    useTamil: "தமிழில் பயன்படுத்தவும்",
+    useEnglish: "ஆங்கிலத்தில் பயன்படுத்தவும்",
     continue: "தொடரவும்",
+    brandTagline: "செயற்கை நுண்ணறிவு விவசாயம்",
+    fieldIntelligence: "செயற்கை நுண்ணறிவு விவசாயத் தகவல்கள்",
+    aiModules: "செயற்கை நுண்ணறிவு கருவிகள்",
+    decisionSupport: "முடிவெடுக்க உதவி",
+    live: "நேரலை",
+    weatherInsights: "வானிலைத் தகவல்கள்",
+    aiServicesOnline: "செயற்கை நுண்ணறிவு சேவைகள் இயங்குகின்றன",
+    logout: "வெளியேறு",
+    goToDashboard: "முகப்புக்குச் செல்லவும்",
+    openMenu: "பட்டியைத் திறக்கவும்",
+    closeMenu: "பட்டியை மூடவும்",
+    farmTools: "விவசாயக் கருவிகள்",
+    toggleDarkMode: "இருண்ட பயன்முறையை இயக்கவும்",
+    toggleLightMode: "ஒளி பயன்முறையை இயக்கவும்",
+    farmer: "விவசாயி",
     dashboard: "முகப்பு",
     dashboardHero: "ஒவ்வொரு நாளும் உங்கள் பண்ணையை தெளிவாகப் புரிந்துகொள்ளுங்கள்.",
     dashboardIntro: "மண், வானிலை மற்றும் செடி தகவல்களை நடைமுறை முடிவுகளாக மாற்றுங்கள்.",
@@ -145,6 +216,9 @@ const translations = {
     unitPercent: "%",
     unitAcres: "ஏக்கர்",
     unitPh: "pH",
+    districtExample: "சேலம்",
+    sowingMonthExample: "ஜூன்",
+    soilTypeExample: "வண்டல் மண்",
     growthTitle: "ஸ்மார்ட் செடி வளர்ச்சி கண்காணிப்பு",
     daysAfterPlanting: "நட்ட பின் நாட்கள் (உதாரணம்: 30)",
     temperature: "வெப்பநிலை °C (உதாரணம்: 28)",
@@ -193,10 +267,85 @@ const translations = {
     treatment: "சிகிச்சை",
     fertilizer: "உரம்",
     organicPrevention: "இயற்கை தடுப்பு",
+    login: "உள்நுழைவு",
+    email: "மின்னஞ்சல்",
+    password: "கடவுச்சொல்",
+    forgotPassword: "கடவுச்சொல்லை மறந்துவிட்டீர்களா?",
+    register: "பதிவு செய்க",
+    signUp: "கணக்கை உருவாக்கு",
+    username: "பயனர்பெயர்",
+    verifyOtp: "OTP-ஐ சரிபார்க்கவும்",
+    enterOtp: "OTP-ஐ உள்ளிடவும்",
+    newPassword: "புதிய கடவுச்சொல்",
+    forgotPasswordTitle: "கடவுச்சொல்லை மறந்துவிட்டீர்களா?",
+    sendOtp: "OTP அனுப்பு",
+    verify: "சரிபார்க்கவும்",
+    helloWelcome: "வணக்கம்!",
+    dontHaveAccount: "கணக்கு இல்லையா?",
+    welcomeBack: "மீண்டும் வருக!",
+    alreadyHaveAccount: "ஏற்கனவே கணக்கு உள்ளதா?",
+    fillSignupFields: "பதிவுக்கான அனைத்து விவரங்களையும் நிரப்பவும்",
+    otpSent: "உங்கள் மின்னஞ்சலுக்கு OTP அனுப்பப்பட்டது",
+    loginSuccess: "வெற்றிகரமாக உள்நுழைந்தீர்கள்",
+    enterOtpMessage: "OTP-ஐ உள்ளிடவும்",
+    emailVerified: "மின்னஞ்சல் வெற்றிகரமாக சரிபார்க்கப்பட்டது",
+    enterNewPassword: "புதிய கடவுச்சொல்லை உள்ளிடவும்",
+    passwordReset: "கடவுச்சொல் மாற்றப்பட்டது",
+    enterLoginDetails: "மின்னஞ்சல் மற்றும் கடவுச்சொல்லை உள்ளிடவும்",
+    enterEmail: "உங்கள் மின்னஞ்சலை உள்ளிடவும்",
+    resetOtpSent: "கடவுச்சொல் மாற்றத்திற்கான OTP அனுப்பப்பட்டது",
+    signupFailed: "பதிவு செய்ய முடியவில்லை",
+    loginFailed: "உள்நுழைய முடியவில்லை",
+    otpVerificationFailed: "OTP-ஐ சரிபார்க்க முடியவில்லை",
+    forgotPasswordFailed: "OTP அனுப்ப முடியவில்லை",
+    notAvailable: "கிடைக்கவில்லை",
+    unknown: "தெரியவில்லை",
+    risk: "ஆபத்து",
     loginRequired: "தொடர முதலில் உள்நுழையவும்",
     errorFetchingWeather: "வானிலை தகவலைப் பெற முடியவில்லை",
     serverError: "சர்வரைத் தொடர்புகொள்ள முடியவில்லை",
   },
+};
+
+const districtTamilNames = {
+  Ariyalur: "அரியலூர்",
+  Chengalpattu: "செங்கல்பட்டு",
+  Chennai: "சென்னை",
+  Coimbatore: "கோயம்புத்தூர்",
+  Cuddalore: "கடலூர்",
+  Dharmapuri: "தர்மபுரி",
+  Dindigul: "திண்டுக்கல்",
+  Erode: "ஈரோடு",
+  Kallakurichi: "கள்ளக்குறிச்சி",
+  Kanchipuram: "காஞ்சிபுரம்",
+  Kanyakumari: "கன்னியாகுமரி",
+  Karur: "கரூர்",
+  Krishnagiri: "கிருஷ்ணகிரி",
+  Madurai: "மதுரை",
+  Mayiladuthurai: "மயிலாடுதுறை",
+  Nagapattinam: "நாகப்பட்டினம்",
+  Namakkal: "நாமக்கல்",
+  Nilgiris: "நீலகிரி",
+  Perambalur: "பெரம்பலூர்",
+  Pudukkottai: "புதுக்கோட்டை",
+  Ramanathapuram: "ராமநாதபுரம்",
+  Ranipet: "ராணிப்பேட்டை",
+  Salem: "சேலம்",
+  Sivaganga: "சிவகங்கை",
+  Tenkasi: "தென்காசி",
+  Thanjavur: "தஞ்சாவூர்",
+  Theni: "தேனி",
+  Thoothukudi: "தூத்துக்குடி",
+  Tiruchirappalli: "திருச்சிராப்பள்ளி",
+  Tirunelveli: "திருநெல்வேலி",
+  Tirupathur: "திருப்பத்தூர்",
+  Tiruppur: "திருப்பூர்",
+  Tiruvallur: "திருவள்ளூர்",
+  Tiruvannamalai: "திருவண்ணாமலை",
+  Tiruvarur: "திருவாரூர்",
+  Vellore: "வேலூர்",
+  Viluppuram: "விழுப்புரம்",
+  Virudhunagar: "விருதுநகர்",
 };
 
 const backendTranslations = {
@@ -296,7 +445,151 @@ const backendTranslations = {
   "Fungal infection due to high humidity.": "அதிக ஈரப்பதத்தால் ஏற்படும் பூஞ்சை தொற்று.",
   "Spray Mancozeb or Copper fungicide.": "மான்கோசெப் அல்லது காப்பர் பூஞ்சைக்கொல்லியைத் தெளிக்கவும்.",
   "Balanced NPK fertilizer.": "சமநிலையான என்.பி.கே. உரத்தைப் பயன்படுத்தவும்.",
+  "Soil pH is optimal": "மண் pH சரியான அளவில் உள்ளது",
+  "Adjust soil pH level to be between 5.5 and 7.2 for eggplant growth": "கத்தரிக்காய் வளர்ச்சிக்கு மண் pH-ஐ 5.5 முதல் 7.2 வரை சரிசெய்யவும்",
+  "Nitrogen level good": "நைட்ரஜன் அளவு ஏற்றதாக உள்ளது",
+  "Nitrogen level not good for eggplant": "நைட்ரஜன் அளவு கத்தரிக்காய்க்கு ஏற்றதாக இல்லை",
+  "Phosphorus supports roots": "பாஸ்பரஸ் வேர் வளர்ச்சிக்கு உதவுகிறது",
+  "Phosphorus level not Suitable for eggplant": "பாஸ்பரஸ் அளவு கத்தரிக்காய்க்கு ஏற்றதாக இல்லை",
+  "Potassium supports fruit growth": "பொட்டாசியம் காய் வளர்ச்சிக்கு உதவுகிறது",
+  "Increase potassium for better yield": "சிறந்த மகசூலுக்கு பொட்டாசியத்தை அதிகரிக்கவும்",
+  "Rainfall adequate for eggplant growth": "கத்தரிக்காய் வளர்ச்சிக்கு மழையளவு போதுமானது",
+  "Adjust irrigation to compensate for low rainfall": "குறைந்த மழையளவை ஈடுசெய்ய நீர்ப்பாசனத்தைச் சரிசெய்யவும்",
+  "Humidity favorable for eggplant": "ஈரப்பதம் கத்தரிக்காய்க்கு ஏற்றதாக உள்ளது",
+  "Monitor humidity levels and use mulching to retain moisture": "ஈரப்பதத்தைக் கண்காணித்து மண்ணின் ஈரத்தைப் பாதுகாக்க மூடாக்கைப் பயன்படுத்தவும்",
+  "Soil type ideal": "மண் வகை ஏற்றதாக உள்ளது",
+  "Soil type not ideal for eggplant": "மண் வகை கத்தரிக்காய்க்கு ஏற்றதல்ல",
+  "Maintain temperature between 22°C to 30°C": "வெப்பநிலையை 22°C முதல் 30°C வரை பராமரிக்கவும்",
+  "Low soil moisture affected root development": "குறைந்த மண் ஈரப்பதம் வேர் வளர்ச்சியைப் பாதித்தது",
+  "Increase soil moisture through irrigation": "நீர்ப்பாசனம் மூலம் மண் ஈரப்பதத்தை அதிகரிக்கவும்",
+  "Insufficient irrigation reduced growth rate": "போதிய நீர்ப்பாசனம் இல்லாததால் வளர்ச்சி குறைந்தது",
+  "Increase watering frequency": "நீர்ப்பாசனத்தின் அடிக்கடியை அதிகரிக்கவும்",
+  "Nutrient deficiency affected plant growth": "ஊட்டச்சத்துக் குறைபாடு செடி வளர்ச்சியைப் பாதித்தது",
+  "Apply balanced NPK fertilizer": "சமச்சீரான NPK உரத்தைப் பயன்படுத்தவும்",
+  "Optimal temperature supported rapid growth": "ஏற்ற வெப்பநிலை விரைவான வளர்ச்சிக்கு உதவியது",
+  "Maintain current temperature": "தற்போதைய வெப்பநிலையைப் பராமரிக்கவும்",
+  "Maintain soil moisture": "மண் ஈரப்பதத்தைப் பராமரிக்கவும்",
+  "Maintain irrigation schedule": "நீர்ப்பாசன அட்டவணையைப் பின்பற்றவும்",
+  "Maintain current farming practices": "தற்போதைய விவசாய முறைகளைத் தொடரவும்",
+  "Continue balanced irrigation": "சமச்சீரான நீர்ப்பாசனத்தைத் தொடரவும்",
+  "Unknown Disease": "அறியப்படாத நோய்",
+  "Organic compost": "இயற்கை உரம்",
+  "Risk": "ஆபத்து",
+  "N/A": "கிடைக்கவில்லை",
+  "All fields required": "அனைத்து விவரங்களையும் நிரப்பவும்",
+  "Email already registered": "இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது",
+  "OTP sent to email successfully.": "மின்னஞ்சலுக்கு OTP அனுப்பப்பட்டது",
+  "Invalid user ID": "பயனர் அடையாளம் செல்லாது",
+  "OTP not found": "OTP கிடைக்கவில்லை",
+  "OTP expired": "OTP காலாவதியாகிவிட்டது",
+  "OTP already verified": "OTP ஏற்கனவே சரிபார்க்கப்பட்டது",
+  "Invalid OTP": "OTP தவறானது",
+  "OTP already used": "OTP ஏற்கனவே பயன்படுத்தப்பட்டது",
+  "Email and password required": "மின்னஞ்சல் மற்றும் கடவுச்சொல் தேவை",
+  "Invalid email": "மின்னஞ்சல் முகவரி தவறானது",
+  "Please verify your email first": "முதலில் உங்கள் மின்னஞ்சலைச் சரிபார்க்கவும்",
+  "Invalid password": "கடவுச்சொல் தவறானது",
+  "Email required": "மின்னஞ்சல் முகவரி தேவை",
+  "User not found": "பயனர் கிடைக்கவில்லை",
+  "OTP already sent. Please verify existing OTP.": "OTP ஏற்கனவே அனுப்பப்பட்டது. அதனைச் சரிபார்க்கவும்",
+  "Reset OTP sent to email": "கடவுச்சொல் மாற்ற OTP மின்னஞ்சலுக்கு அனுப்பப்பட்டது",
+  "User ID, OTP & new password required": "பயனர் அடையாளம், OTP மற்றும் புதிய கடவுச்சொல் தேவை",
+  "Incorrect OTP": "OTP தவறானது",
+  "Server error": "சர்வரில் பிழை ஏற்பட்டது",
+  "Soil-borne bacteria or fungi.": "மண்ணில் வாழும் பாக்டீரியா அல்லது பூஞ்சை.",
+  "Fungal infection due to high humidity.": "அதிக ஈரப்பதத்தால் ஏற்படும் பூஞ்சைத் தொற்று.",
+  "Fungal infection in moist conditions.": "ஈரமான சூழலில் ஏற்படும் பூஞ்சைத் தொற்று.",
+  "Infestation by aphids, mites, or whiteflies.": "அசுவினி, சிலந்திப் பூச்சி அல்லது வெள்ளை ஈ தாக்குதல்.",
+  "No disease, plant is in healthy condition.": "நோய் இல்லை; செடி ஆரோக்கியமாக உள்ளது.",
+  "Phytoplasma infection.": "பைட்டோபிளாஸ்மா தொற்று.",
+  "Virus spread by aphids.": "அசுவினி மூலம் பரவும் வைரஸ்.",
+  "Common in rainy season.": "மழைக்காலத்தில் பொதுவாகக் காணப்படும்.",
+  "Mostly affects young plants.": "இளம் செடிகளை அதிகம் பாதிக்கும்.",
+  "Spreads rapidly in humid weather.": "ஈரமான வானிலையில் வேகமாகப் பரவும்.",
+  "Apply Carbendazim fungicide.": "கார்பெண்டசிம் பூஞ்சைக்கொல்லியைத் தெளிக்கவும்.",
+  "Apply insecticides like Imidacloprid.": "இமிடாக்ளோபிரிட் போன்ற பூச்சிக்கொல்லிகளைப் பயன்படுத்தவும்.",
+  "Maintain proper irrigation and sunlight.": "சரியான நீர்ப்பாசனத்தையும் சூரிய ஒளியையும் பராமரிக்கவும்.",
+  "Remove infected plants immediately.": "பாதிக்கப்பட்ட செடிகளை உடனடியாக அகற்றவும்.",
+  "Spray Mancozeb or Copper fungicide.": "மான்கோசெப் அல்லது காப்பர் பூஞ்சைக்கொல்லியைத் தெளிக்கவும்.",
+  "Spray antibiotics like Tetracycline.": "டெட்ராசைக்ளின் போன்ற நுண்ணுயிர் எதிர்ப்பிகளைத் தெளிக்கவும்.",
+  "Use resistant varieties and soil treatment.": "எதிர்ப்புத் திறன் கொண்ட வகைகளையும் மண் சிகிச்சையையும் பயன்படுத்தவும்.",
+  "Apply organic manure.": "இயற்கை எருவைப் பயன்படுத்தவும்.",
+  "Balanced NPK fertilizer (10:10:10).": "சமச்சீரான NPK உரம் (10:10:10).",
+  "Micronutrient spray.": "நுண்ணூட்டச்சத்து தெளிப்பு.",
+  "Nitrogen-rich fertilizer to boost recovery.": "மீட்சியை மேம்படுத்த நைட்ரஜன் நிறைந்த உரத்தைப் பயன்படுத்தவும்.",
+  "Potassium-rich fertilizer.": "பொட்டாசியம் நிறைந்த உரம்.",
+  "Use phosphorus-rich fertilizer.": "பாஸ்பரஸ் நிறைந்த உரத்தைப் பயன்படுத்தவும்.",
+  "Apply Trichoderma bio-control.": "டிரைக்கோடெர்மா உயிரியல் கட்டுப்பாட்டு முறையைப் பயன்படுத்தவும்.",
+  "Apply compost and maintain soil health.": "உரக்கூழைப் பயன்படுத்தி மண் வளத்தைப் பராமரிக்கவும்.",
+  "Apply neem cake and improve drainage.": "வேப்பங்கொட்டை உரத்தைப் பயன்படுத்தி வடிகாலமைப்பை மேம்படுத்தவும்.",
+  "Control aphids using neem oil.": "வேப்ப எண்ணெயைப் பயன்படுத்தி அசுவினியைக் கட்டுப்படுத்தவும்.",
+  "Remove infected plants and use neem spray.": "பாதிக்கப்பட்ட செடிகளை அகற்றி வேப்ப எண்ணெய் தெளிக்கவும்.",
+  "Apply during early morning.": "அதிகாலையில் பயன்படுத்தவும்.",
+  "Apply weekly.": "வாரந்தோறும் பயன்படுத்தவும்.",
+  "Mix with compost.": "உரக்கூழுடன் கலக்கவும்.",
+  "Use after irrigation.": "நீர்ப்பாசனத்திற்குப் பிறகு பயன்படுத்தவும்.",
+  "Apply regularly.": "தொடர்ந்து பயன்படுத்தவும்.",
+  "Eco-friendly method.": "சுற்றுச்சூழலுக்கு ஏற்ற முறை.",
+  "Use as preventive measure.": "தடுப்பு முறையாகப் பயன்படுத்தவும்.",
+  "Repeat every 7 days.": "ஒவ்வொரு 7 நாட்களுக்கும் மீண்டும் பயன்படுத்தவும்.",
+  "Follow recommended dosage.": "பரிந்துரைக்கப்பட்ட அளவைப் பின்பற்றவும்.",
+  ...districtTamilNames,
 };
+
+const tamilToRomanDistrict = Object.fromEntries(
+  Object.entries(districtTamilNames).map(([english, tamil]) => [tamil, english]),
+);
+
+const tamilVowels = [
+  ["aa", "ஆ", "ா"], ["ee", "ஈ", "ீ"], ["ii", "ஈ", "ீ"],
+  ["oo", "ஊ", "ூ"], ["uu", "ஊ", "ூ"], ["ai", "ஐ", "ை"],
+  ["au", "ஔ", "ௌ"], ["ae", "ஏ", "ே"], ["a", "அ", "ா"],
+  ["e", "எ", "ெ"], ["i", "இ", "ி"], ["o", "ஒ", "ோ"], ["u", "உ", "ு"],
+];
+
+const tamilConsonants = [
+  ["zh", "ழ"], ["ng", "ங"], ["nj", "ஞ"], ["ny", "ஞ"], ["sh", "ஷ"],
+  ["ch", "ச"], ["th", "த"], ["dh", "த"], ["kh", "க"], ["gh", "க"],
+  ["ph", "ப"], ["k", "க"], ["g", "க"], ["c", "ச"], ["s", "ச"],
+  ["j", "ஜ"], ["t", "ட"], ["d", "ட"], ["n", "ந"], ["p", "ப"],
+  ["b", "ப"], ["m", "ம"], ["y", "ய"], ["r", "ர"], ["l", "ல"],
+  ["v", "வ"], ["w", "வ"], ["h", "ஹ"], ["f", "ஃப"], ["q", "க"],
+  ["x", "க்ஸ்"], ["z", "ஸ"],
+];
+
+function transliterateTamilName(name) {
+  if (typeof name !== "string" || /[\u0B80-\u0BFF]/.test(name)) return name;
+
+  let result = "";
+  let index = 0;
+  while (index < name.length) {
+    const remaining = name.slice(index).toLowerCase();
+    const vowel = tamilVowels.find(([roman]) => remaining.startsWith(roman));
+    if (vowel) {
+      result += vowel[1];
+      index += vowel[0].length;
+      continue;
+    }
+
+    const consonant = tamilConsonants.find(([roman]) => remaining.startsWith(roman));
+    if (!consonant) {
+      result += name[index];
+      index += 1;
+      continue;
+    }
+
+    index += consonant[0].length;
+    const next = name.slice(index).toLowerCase();
+    const followingVowel = tamilVowels.find(([roman]) => next.startsWith(roman));
+    if (followingVowel) {
+      result += consonant[1] + followingVowel[2];
+      index += followingVowel[0].length;
+    } else {
+      result += `${consonant[1]}்`;
+    }
+  }
+  return result;
+}
 
 const LanguageContext = createContext(null);
 
@@ -309,10 +602,19 @@ export function LanguageProvider({ children }) {
   };
 
   const t = (key) => translations[language][key] || translations.en[key] || key;
+  const displayName = (name) => language === "ta" ? transliterateTamilName(name) : name;
+  const toEnglishDistrict = (district) => language === "ta"
+    ? tamilToRomanDistrict[district.trim()] || district
+    : district;
   const translateBackend = (value) => {
     if (language !== "ta" || typeof value !== "string") return value;
     if (backendTranslations[value]) return backendTranslations[value];
-    return value
+    const translated = Object.entries(backendTranslations)
+      .filter(([english]) => english.length >= 5 && !["Medium"].includes(english))
+      .sort(([first], [second]) => second.length - first.length)
+      .reduce((text, [english, tamil]) => text.replaceAll(english, tamil), value);
+
+    return translated
       .replace("Infestation by aphids, mites, or whiteflies", "அசுவினி, சிலந்திப் பூச்சி அல்லது வெள்ளை ஈ தாக்குதல்")
       .replace("Fungal infection due to high humidity", "அதிக ஈரப்பதத்தால் ஏற்படும் பூஞ்சை தொற்று")
       .replace("Fungal infection in moist conditions", "ஈரமான சூழலால் ஏற்படும் பூஞ்சை தொற்று")
@@ -339,7 +641,7 @@ export function LanguageProvider({ children }) {
       .replace("Improve", "மேம்படுத்தவும்");
   };
 
-  return <LanguageContext.Provider value={{ language, chooseLanguage, t, translateBackend }}>{children}</LanguageContext.Provider>;
+  return <LanguageContext.Provider value={{ language, chooseLanguage, t, translateBackend, displayName, toEnglishDistrict }}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

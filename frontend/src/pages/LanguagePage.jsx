@@ -5,7 +5,7 @@ export default function LanguagePage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { language, chooseLanguage, t } = useLanguage();
-  const username = location.state?.username || "User";
+  const username = location.state?.username || localStorage.getItem("smart-farming-user") || "User";
 
   const continueToDashboard = () => {
     navigate("/dashboard", { replace: true, state: { username } });
@@ -20,12 +20,12 @@ export default function LanguagePage() {
         <p className="language-hint">{t("chooseLanguageHint")}</p>
         <div className="language-options" role="group" aria-label={t("chooseLanguage")}>
           <button className={language === "ta" ? "language-option selected" : "language-option"} onClick={() => chooseLanguage("ta")}>
-            <strong>தமிழ்</strong>
-            <span>தமிழில் பயன்படுத்த</span>
+            <strong>{t("tamil")}</strong>
+            <span>{t("useTamil")}</span>
           </button>
           <button className={language === "en" ? "language-option selected" : "language-option"} onClick={() => chooseLanguage("en")}>
-            <strong>English</strong>
-            <span>Use in English</span>
+            <strong>{t("english")}</strong>
+            <span>{t("useEnglish")}</span>
           </button>
         </div>
         <button className="language-continue" onClick={continueToDashboard}>{t("continue")} <span>→</span></button>

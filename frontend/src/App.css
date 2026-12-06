@@ -539,6 +539,7 @@ button, input, select { font-family: inherit; }
 .avatar { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--forest); }
 .app-content { max-width: 1440px; margin: 0 auto; padding: 34px 42px 70px; }
 .mobile-nav { display: none; }
+.mobile-menu-toggle, .mobile-sidebar-close, .mobile-menu-backdrop { display: none; }
 
 .app-content .dashboard-container { min-height: auto; padding: 0; background: none; }
 .dashboard-container > h1 { color: var(--ink); font: 800 clamp(27px, 4vw, 42px) "Manrope", sans-serif; letter-spacing: -.05em; margin: 0; }
@@ -606,16 +607,24 @@ input::placeholder { color: #98a39a; }
   .topbar { padding: 0 24px; }
 }
 @media (max-width: 680px) {
-  .app-shell { display: block; padding-bottom: 74px; }
+  .app-shell { display: block; padding-bottom: 0; }
   .app-sidebar { display: none; }
-  .topbar { height: 68px; padding: 0 16px; }
+  .topbar { height: 68px; padding: 0 16px; justify-content: flex-start; gap: 12px; }
+  .mobile-menu-toggle { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 10px; background: var(--forest-deep); color: #fff; cursor: pointer; font-size: 22px; }
+  .breadcrumb { flex: 1; min-width: 0; overflow: hidden; }
+  .breadcrumb strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar-actions { gap: 6px; }
   .breadcrumb span, .breadcrumb i { display: none; }
   .user-name { display: none; }
   .app-content { padding: 22px 15px 36px; }
-  .mobile-nav { position: fixed; display: grid; grid-template-columns: repeat(5, 1fr); bottom: 0; left: 0; right: 0; z-index: 30; padding: 9px 5px calc(9px + env(safe-area-inset-bottom)); background: rgba(18, 59, 42, .96); backdrop-filter: blur(15px); }
-  .mobile-nav a { color: #a9c6b1; text-decoration: none; display: grid; justify-items: center; gap: 3px; font-size: 9px; text-align: center; }
-  .mobile-nav i { font-size: 20px; }
-  .mobile-nav a.active { color: #fff; }
+  .mobile-menu-backdrop { display: block; position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(7, 20, 13, .58); }
+  .app-sidebar.mobile-sidebar-open { display: flex; position: fixed; inset: 0 auto 0 0; z-index: 50; width: min(82vw, 300px); max-width: 300px; min-height: 100vh; min-height: 100dvh; padding: 24px 18px 20px; overflow-y: auto; box-shadow: 18px 0 45px rgba(0, 0, 0, .24); }
+  .mobile-sidebar-open .brand-lockup { justify-content: flex-start; padding: 0 44px 30px 9px; }
+  .mobile-sidebar-open .brand-lockup > span:last-child, .mobile-sidebar-open .sidebar-label, .mobile-sidebar-open .sidebar-nav span { display: block; }
+  .mobile-sidebar-open .sidebar-label { padding-bottom: 12px; }
+  .mobile-sidebar-open .sidebar-nav a { justify-content: flex-start; padding: 12px 13px; }
+  .mobile-sidebar-open .sidebar-footer { display: grid; }
+  .mobile-sidebar-close { display: grid; position: absolute; top: 20px; right: 16px; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(255, 255, 255, .16); border-radius: 10px; background: rgba(255, 255, 255, .08); color: #eff8f1; cursor: pointer; font-size: 22px; }
   .dashboard-grid { grid-template-columns: 1fr; }
   .dashboard-card, .dashboard-card:first-child { grid-column: span 1; min-height: 135px; }
   .dashboard-hero { min-height: 220px; padding: 24px; align-items: flex-start; }

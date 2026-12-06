@@ -5,8 +5,8 @@ import "../App.css";
 export default function Dashboard() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { t } = useLanguage();
-  const username = location.state?.username || "User";
+  const { t, displayName } = useLanguage();
+  const username = displayName(location.state?.username || localStorage.getItem("smart-farming-user") || t("farmer"));
 
   return (
     <div className="dashboard-container">
@@ -15,7 +15,7 @@ export default function Dashboard() {
 
       <section className="dashboard-hero">
         <div>
-          <span className="eyebrow">AI FIELD INTELLIGENCE</span>
+          <span className="eyebrow">{t("fieldIntelligence")}</span>
           <h2>{t("dashboardHero")}</h2>
           <p>{t("dashboardIntro")}</p>
         </div>
@@ -23,9 +23,9 @@ export default function Dashboard() {
       </section>
 
       <div className="overview-strip">
-        <div><span className="overview-icon"><i className="bx bx-brain" /></span><strong>5</strong><small>AI modules</small></div>
-        <div><span className="overview-icon"><i className="bx bx-check-shield" /></span><strong>24/7</strong><small>Decision support</small></div>
-        <div><span className="overview-icon"><i className="bx bx-data" /></span><strong>Live</strong><small>Weather insights</small></div>
+        <div><span className="overview-icon"><i className="bx bx-brain" /></span><strong>5</strong><small>{t("aiModules")}</small></div>
+        <div><span className="overview-icon"><i className="bx bx-check-shield" /></span><strong>24/7</strong><small>{t("decisionSupport")}</small></div>
+        <div><span className="overview-icon"><i className="bx bx-data" /></span><strong>{t("live")}</strong><small>{t("weatherInsights")}</small></div>
       </div>
 
       <div className="dashboard-grid">

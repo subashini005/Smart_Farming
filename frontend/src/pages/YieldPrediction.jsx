@@ -47,6 +47,7 @@ try{
     setResult(res.data)
 }catch(err){
     console.error(err)
+    alert(t("serverError"))
 }finally{
     setLoading(false)
 }
@@ -73,8 +74,8 @@ return(
                 <input type="number" placeholder={`${t("farmArea")} (${t("example")}: 2)`} onChange={e=>setForm({...form,area:+e.target.value})}/>
                 <select defaultValue="" aria-label={t("selectDistrict")} onChange={e=>setForm({...form,district:e.target.value})}>
                     <option value="" disabled>{t("selectDistrict")}</option>
-                    {districts.map((d,i)=>(
-                        <option key={i} value={d}/>
+                    {districts.map(d=>(
+                        <option key={d} value={d}>{translateBackend(d)}</option>
                     ))}
                 </select>
                 <select defaultValue="" aria-label={t("selectSeason")} onChange={e=>setForm({...form,season:e.target.value})}>
