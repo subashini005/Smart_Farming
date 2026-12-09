@@ -16,6 +16,7 @@ const [dragging,setDragging] = useState(false)
 const { t, translateBackend } = useLanguage()
 
 const analyze = async()=>{
+if(loading) return
 if(!image){ 
     return alert(t("uploadHint"))
 }
@@ -63,7 +64,7 @@ const getStatusClass = () => {
 
 return(
     <div className="disease-container">
-        <div className="disease-card">
+        <form className="disease-card" onSubmit={e=>{e.preventDefault(); analyze()}}>
             <h2 className="title">🌿 {t("diseaseTitle")}</h2>
             <div className={`upload-box ${dragging ? "dragging" : ""}`} onDragOver={(e)=>{e.preventDefault(); setDragging(true)}} onDragLeave={()=>setDragging(false)} onDrop={handleDrop}>
                 {preview ? (
@@ -85,10 +86,10 @@ return(
                 </div>
             )}
             <div className="btn-group">
-                <button className="reset-btn" onClick={reset}>↺ {t("reset")}</button>
-                <button className="primary-btn" onClick={analyze}>{loading ? t("analyzing") : t("uploadDetect")}</button>
+                <button type="button" className="reset-btn" onClick={reset}>↺ {t("reset")}</button>
+                <button type="submit" className="primary-btn" disabled={loading}>{loading ? t("analyzing") : t("uploadDetect")}</button>
             </div>
-        </div>
+        </form>
         {result && (
             <div className={`result-card ${getStatusClass()}`}>
                 <h3>{t("diseaseLabel")}</h3>

@@ -12,6 +12,7 @@ export default function WeatherAdvisory() {
   const { t, translateBackend, toEnglishDistrict } = useLanguage();
 
   const analyzeWeather = async () => {
+    if (loading) return;
     if (!district) {
       alert(t("enterDistrict"));
       return;
@@ -33,11 +34,11 @@ export default function WeatherAdvisory() {
 
   return (
     <div className="weather-container">
-      <div className="weather-card">
+      <form className="weather-card" onSubmit={e => { e.preventDefault(); analyzeWeather(); }}>
         <h2 className="title">🌦 {t("weatherTitle")}</h2>
         <input type="text" placeholder={t("enterDistrict")} value={district} onChange={(e) => setDistrict(e.target.value)}/>
-        <button className="primary-btn" onClick={analyzeWeather}>{loading ? t("analyzingWeather") : t("analyzeRisk")}</button>
-      </div>
+        <button type="submit" className="primary-btn" disabled={loading}>{loading ? t("analyzingWeather") : t("analyzeRisk")}</button>
+        </form>
       {loading && (
         <div className="card placeholder">
           {t("fetchingWeather")}

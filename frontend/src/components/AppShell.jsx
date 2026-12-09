@@ -9,6 +9,7 @@ const navigation = [
   { path: "/disease-detection", key: "disease", icon: "bx-leaf" },
   { path: "/weather-advisory", key: "weather", icon: "bx-cloud-sun" },
   { path: "/yield-prediction", key: "yield", icon: "bx-bar-chart-alt-2" },
+  { path: "/contact", key: "contact", icon: "bx-envelope" },
 ];
 
 export default function AppShell({ children }) {

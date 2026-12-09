@@ -106,7 +106,7 @@ export default function AuthPage() {
     <div className={`auth-container ${containerActive ? "active" : ""}`}>
       {activeForm === "login" && (
         <div className="form-box login">
-          <form>
+          <form onSubmit={(event) => { event.preventDefault(); handleLogin(); }}>
             <h1>{t("login")}</h1>
             <div className="input-box">
               <input type="email" placeholder={t("email")} value={loginData.email} onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}/>
@@ -118,14 +118,14 @@ export default function AuthPage() {
             <div className="forgot-link">
               <a href="#" onClick={(e) => { e.preventDefault(); showForm("forgot-email"); }}>{t("forgotPassword")}</a>
             </div>
-            <button type="button" className="btn" onClick={handleLogin}>{t("login")}</button>
+            <button type="submit" className="btn">{t("login")}</button>
           </form>
         </div>
       )}
 
       {activeForm === "register" && (
         <div className="form-box register">
-          <form>
+          <form onSubmit={(event) => { event.preventDefault(); handleSignup(); }}>
             <h1>{t("register")}</h1>
             <div className="input-box">
               <input placeholder={t("username")} value={signupData.username} onChange={(e) => setSignupData({ ...signupData, username: e.target.value })} />
@@ -136,14 +136,14 @@ export default function AuthPage() {
             <div className="input-box">
               <input type="password" placeholder={t("password")} value={signupData.password} onChange={(e) => setSignupData({ ...signupData, password: e.target.value })} />
             </div>
-            <button type="button" className="btn" onClick={handleSignup}>{t("signUp")}</button>
+            <button type="submit" className="btn">{t("signUp")}</button>
           </form>
         </div>
       )}
 
       {activeForm === "otp" && (
         <div className="form-box otp">
-          <form>
+          <form onSubmit={(event) => { event.preventDefault(); handleVerifyOtp(); }}>
             <h1>{t("verifyOtp")}</h1>
             <div className="input-box">
               <input placeholder={t("enterOtp")} value={otp} onChange={(e) => setOtp(e.target.value)} />
@@ -153,19 +153,19 @@ export default function AuthPage() {
                 <input type="password" placeholder={t("newPassword")} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
               </div>
             )}
-            <button type="button" className="btn" onClick={handleVerifyOtp}>{t("verify")}</button>
+            <button type="submit" className="btn">{t("verify")}</button>
           </form>
         </div>
       )}
 
       {activeForm === "forgot-email" && (
         <div className="form-box forgot-email">
-          <form>
+          <form onSubmit={(event) => { event.preventDefault(); handleForgotPassword(); }}>
             <h1>{t("forgotPasswordTitle")}</h1>
             <div className="input-box">
               <input placeholder={t("enterEmail")} value={forgotEmail} onChange={(e) => setForgotEmail(e.target.value)} />
             </div>
-            <button type="button" className="btn" onClick={handleForgotPassword}>{t("sendOtp")}</button>
+            <button type="submit" className="btn">{t("sendOtp")}</button>
           </form>
         </div>
       )}

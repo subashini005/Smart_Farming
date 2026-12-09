@@ -32,6 +32,7 @@ python3 -m uvicorn main:app --host 0.0.0.0 --port 8001
 - GitHub Pages serves only the built frontend; deploy the Node.js and Python APIs separately.
 - The Node backend uses the port from the `PORT` environment variable.
 - The Python backend should be exposed on the same `PORT` or via a separate process depending on the hosting platform.
+- Configure `BREVO_API_KEY`, the verified `BREVO_SENDER_EMAIL`, and the destination `CONTACT_RECEIVER_EMAIL` in the Node service environment. Use the same variables in `backend/.env` for local testing.
 
 ## MongoDB setup
 The Node authentication API stores users and OTPs in MongoDB. Configure `MONGODB_URI` in `backend/.env` for local development and in the Node service's environment settings for deployment.

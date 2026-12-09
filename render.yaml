@@ -9,9 +9,11 @@ services:
     envVars:
       - key: MONGODB_URI
         sync: false
-      - key: EMAIL_USER
+      - key: BREVO_API_KEY
         sync: false
-      - key: EMAIL_PASS
+      - key: BREVO_SENDER_EMAIL
+        sync: false
+      - key: CONTACT_RECEIVER_EMAIL
         sync: false
 
   - type: web
@@ -21,3 +23,6 @@ services:
     rootDir: backend/Python
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: WEATHER_API_KEY
+        sync: false

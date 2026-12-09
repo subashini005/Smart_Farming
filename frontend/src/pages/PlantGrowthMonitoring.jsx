@@ -16,6 +16,7 @@ const [loading,setLoading]=useState(false)
 const { t, translateBackend } = useLanguage()
 
 const checkGrowth = async()=>{
+if(loading) return
 try{
     setLoading(true);
     const response = await fetch(`${API}/plant-growth`,{
@@ -49,15 +50,15 @@ finally{
 
 return(
     <div className="plant-growth-container">
-        <div className="plant-growth-card">
+        <form className="plant-growth-card" onSubmit={e=>{e.preventDefault(); checkGrowth()}}>
             <h2 className="title">🌱 {t("growthTitle")}</h2>
             <input type="number" placeholder={t("daysAfterPlanting")} onChange={e=>setDays(e.target.value)}/>
             <input type="number" placeholder={t("temperature")} onChange={e=>setTemperature(e.target.value)}/>
             <input type="number" placeholder={t("soilMoisture")} onChange={e=>setSoilMoisture(e.target.value)}/>
             <input type="number" placeholder={t("waterLevel")} onChange={e=>setWaterLevel(e.target.value)}/>
             <input type="number" placeholder={t("actualHeight")} onChange={e=>setActualHeight(e.target.value)}/>
-            <button onClick={checkGrowth} className="primary-btn">{loading ? t("predicting") : t("analyzeGrowth")}</button>
-        </div>
+            <button type="submit" className="primary-btn" disabled={loading}>{loading ? t("predicting") : t("analyzeGrowth")}</button>
+        </form>
         {result && (
             <div className={`result-card ${result.status==="Below Standard"?"error":"success"}`}>
                 <h3>{t("expectedGrowth")} : {result.expected} cm</h3>

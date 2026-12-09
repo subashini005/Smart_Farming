@@ -1,6 +1,8 @@
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+import asyncio
 import os
+import time
 import joblib
 import cv2
 import pandas as pd
@@ -8,6 +10,8 @@ import requests
 import numpy as np
 import uvicorn
 from functools import lru_cache
+from farm_logic import calculate_farm_details
+from starlette.concurrency import run_in_threadpool
 
 app = FastAPI()
 
@@ -18,6 +22,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.middleware("http")
+async def log_slow_requests(request, call_next):
+    started_at = time.perf_counter()
+    response = await call_next(request)
+    elapsed_ms = (time.perf_counter() - started_at) * 1000
+    threshold_ms = 100 if request.url.path in {"/yield-prediction", "/disease-detection"} else 1000
+    if elapsed_ms >= threshold_ms:
+        print(f"Slow request: {request.method} {request.url.path} {response.status_code} {elapsed_ms:.0f}ms")
+    return response
 
 @app.get("/")
 async def root():
@@ -39,22 +53,31 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE_DIR, "models")
 DATASET_DIR = os.path.join(BASE_DIR, "datasets")
 
-def _safe_load(path, default=None):
-    try:
-        return joblib.load(path)
-    except:
-        return default
-
-irrigation_model = _safe_load(os.path.join(MODEL_DIR, "irrigation_model.pkl"))
-plant_growth_model = joblib.load(os.path.join(MODEL_DIR,"plant_growth_model.pkl"))
-weather_disease_model = _safe_load(os.path.join(MODEL_DIR, "weather_disease_model.pkl"))
-heat_model = _safe_load(os.path.join(MODEL_DIR, "heat_model.pkl"))
-weather_scaler = _safe_load(os.path.join(MODEL_DIR, "weather_scaler.pkl"))
-farm_model = _safe_load(os.path.join(MODEL_DIR, "farm_model.pkl"))
-yield_model = _safe_load(os.path.join(MODEL_DIR, "yield_model.pkl"))
-farm_columns = _safe_load(os.path.join(MODEL_DIR, "farm_columns.pkl"), default=[])
 disease_df = pd.read_csv(os.path.join(DATASET_DIR, "disease_dataset.csv"))
-WEATHER_API_KEY = "b1babbca861b504e00d5acc0502357a1"
+disease_df.loc[:, "clean"] = disease_df["disease_name"].str.lower().str.strip()
+WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
+WEATHER_CACHE_SECONDS = 300
+weather_cache = {}
+
+@lru_cache(maxsize=1)
+def get_plant_growth_model():
+    return joblib.load(os.path.join(MODEL_DIR, "plant_growth_model.pkl"))
+
+@lru_cache(maxsize=1)
+def get_yield_model():
+    return joblib.load(os.path.join(MODEL_DIR, "smart_yield_model.pkl"))
+
+@lru_cache(maxsize=1)
+def get_yield_columns():
+    return joblib.load(os.path.join(MODEL_DIR, "yield_columns.pkl"))
+
+def fetch_weather(district):
+    if not WEATHER_API_KEY:
+        raise RuntimeError("Missing required WEATHER_API_KEY environment variable")
+    url = f"https://api.openweathermap.org/data/2.5/weather?q={district},IN&appid={WEATHER_API_KEY}&units=metric"
+    response = requests.get(url, timeout=(3, 8))
+    response.raise_for_status()
+    return response.json()
 
 @lru_cache(maxsize=1)
 def get_yolo_model():
@@ -64,75 +87,7 @@ def get_yolo_model():
 
 @app.post("/farm-details")
 async def farm_details(data: dict):
-
-    data["location"] = data["location"].title()
-    data["sowing_month"] = data["sowing_month"].title()
-    data["soil_type"] = data["soil_type"].title()
-
-    nitrogen = data["nitrogen"]
-    phosphorus = data["phosphorus"]
-    potassium = data["potassium"]
-    ph = data["ph"]
-    rainfall = data["rainfall"]
-    humidity = data["humidity"]
-    soil = data["soil_type"]
-
-    score = 0
-    total_conditions = 7
-    positives = []
-    improvements = []
-
-    if 5.5 <= ph <= 7.2:
-        score += 1
-        positives.append("Soil pH is optimal")
-    else:
-        improvements.append("Adjust soil pH level to be between 5.5 and 7.2 for eggplant growth")
-
-    if 60 <= nitrogen <= 110:
-        score += 1
-        positives.append("Nitrogen level good")
-    else:
-        improvements.append("Nitrogen level not good for eggplant")
-
-    if 25 <= phosphorus <= 60:
-        score += 1
-        positives.append("Phosphorus supports roots")
-    else:
-        improvements.append("Phosphorus level not Suitable for eggplant")
-
-    if 50 <= potassium <= 110:
-        score += 1
-        positives.append("Potassium supports fruit growth")
-    else:
-        improvements.append("Increase potassium for better yield")
-
-    if 700 <= rainfall <= 1050:
-        score += 1
-        positives.append("Rainfall adequate for eggplant growth")
-    else:
-        improvements.append("Adjust irrigation to compensate for low rainfall")
-
-    if 55 <= humidity <= 80:
-        score += 1
-        positives.append("Humidity favorable for eggplant")
-    else:
-        improvements.append("Monitor humidity levels and use mulching to retain moisture")
-
-    if soil in ["Loamy", "Sandy Loam"]:
-        score += 1
-        positives.append("Soil type ideal")
-    else:
-        improvements.append("Soil type not ideal for eggplant")
-
-    suitability = round((score / total_conditions) * 100, 1)
-
-    return {
-        "crop_suitability": "Yes" if score >= 5 else "No",
-        "suitability_score": f"{suitability}%",
-        "positive_factors": positives,
-        "problem_factors": improvements,
-        "recommendations": "Maintain balance",
-    }
+    return calculate_farm_details(data)
 
 @app.post("/plant-growth")
 async def plant_growth(data:dict):
@@ -144,7 +99,7 @@ async def plant_growth(data:dict):
         "water_level":data["water_level"]
     }])
 
-    pred = plant_growth_model.predict(df)
+    pred = await run_in_threadpool(lambda: get_plant_growth_model().predict(df))
 
     expected = float(pred[0])
     actual = data.get("actual_height",0)
@@ -220,7 +175,9 @@ async def disease_detection(file: UploadFile = File(...)):
     nparr = np.frombuffer(contents, np.uint8)
     image = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
 
-    results = get_yolo_model().predict(image)
+    results = await run_in_threadpool(
+        lambda: get_yolo_model().predict(image, imgsz=128, verbose=False)
+    )
     result = results[0]
 
     class_id = int(result.probs.top1)
@@ -265,8 +222,6 @@ async def disease_detection(file: UploadFile = File(...)):
 
     print("FINAL:", detected)
 
-    disease_df["clean"] = disease_df["disease_name"].str.lower().str.strip()
-
     match = disease_df[
         disease_df["clean"] == detected.lower()
     ]
@@ -292,22 +247,14 @@ async def disease_detection(file: UploadFile = File(...)):
         "natural_pesticide": row["natural_pesticide"]
     }
 
-yield_model = joblib.load(
-os.path.join(MODEL_DIR,"smart_yield_model.pkl")
-)
-
-yield_columns = joblib.load(
-os.path.join(MODEL_DIR,"yield_columns.pkl")
-)
-
 @app.post("/yield-prediction")
 async def yield_prediction(data:dict):
 
     df = pd.DataFrame([data])
     df_encoded = pd.get_dummies(df)
-    df_encoded = df_encoded.reindex(columns=yield_columns,fill_value=0)
+    df_encoded = df_encoded.reindex(columns=get_yield_columns(),fill_value=0)
 
-    pred = yield_model.predict(df_encoded)
+    pred = await run_in_threadpool(lambda: get_yield_model().predict(df_encoded))
     yield_value = float(pred[0])
 
     positives = []
@@ -394,9 +341,15 @@ async def yield_prediction(data:dict):
 async def weather_advisory(data: dict):
 
     district = data["district"]
+    if not WEATHER_API_KEY:
+        raise HTTPException(status_code=503, detail="Weather service is not configured")
 
-    url = f"https://api.openweathermap.org/data/2.5/weather?q={district},IN&appid={WEATHER_API_KEY}&units=metric"
-    res = requests.get(url).json()
+    cached = weather_cache.get(district)
+    if cached and time.monotonic() - cached[0] < WEATHER_CACHE_SECONDS:
+        res = cached[1]
+    else:
+        res = await asyncio.to_thread(fetch_weather, district)
+        weather_cache[district] = (time.monotonic(), res)
 
     temp = res["main"]["temp"]
     humidity = res["main"]["humidity"]

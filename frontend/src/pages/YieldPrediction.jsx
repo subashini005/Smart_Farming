@@ -41,6 +41,7 @@ const [loading,setLoading]=useState(false)
 const { t, translateBackend } = useLanguage()
 
 const predict=async()=>{
+if(loading) return
 try{
     setLoading(true)
     const res=await axios.post(`${API}/yield-prediction`, form)
@@ -63,7 +64,7 @@ const getYieldClass = () => {
 
 return(
     <div className="yield-container">
-        <div className="yield-card">
+        <form className="yield-card" onSubmit={e=>{e.preventDefault(); predict()}}>
             <h2 className="title">🌾 {t("yieldTitle")}</h2>
             <div className="form-grid">
                 <input type="number" placeholder={t("temperature")} onChange={e=>setForm({...form,temperature:+e.target.value})}/>
@@ -97,8 +98,8 @@ return(
                     ))}
                 </select>
             </div>
-            <button className="primary-btn" onClick={predict}>{loading ? t("analyzing") : t("predictYield")}</button>
-        </div>
+            <button type="submit" className="primary-btn" disabled={loading}>{loading ? t("analyzing") : t("predictYield")}</button>
+        </form>
         {result && (
             <div className={`result-card ${getYieldClass()}`}>
                 <h2>{t("expectedYield")} : {result.expected_yield}</h2>

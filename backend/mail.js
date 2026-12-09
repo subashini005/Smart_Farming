@@ -2,7 +2,7 @@ require("dotenv").config();
 
 const BREVO_EMAIL_API = "https://api.brevo.com/v3/smtp/email";
 
-async function sendEmail({ to, subject, text }) {
+async function sendEmail({ to, subject, text, replyTo }) {
   const apiKey = process.env.BREVO_API_KEY;
   const senderEmail = process.env.BREVO_SENDER_EMAIL;
 
@@ -22,6 +22,7 @@ async function sendEmail({ to, subject, text }) {
       to: [{ email: to }],
       subject,
       textContent: text,
+      ...(replyTo ? { replyTo: { email: replyTo } } : {}),
     }),
   });
 

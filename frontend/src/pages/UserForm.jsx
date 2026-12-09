@@ -12,6 +12,7 @@ export default function FarmDetails() {
   const { t, translateBackend } = useLanguage();
 
   const analyze = async () => {
+    if (loading) return;
     if (!form.location && !form.soil_type && !form.sowing_month && !form.nitrogen && !form.phosphorus && !form.potassium && !form.ph && !form.rainfall && !form.humidity) {
       alert(t("loginRequired"));
       return;
@@ -31,7 +32,7 @@ export default function FarmDetails() {
 
   return (
     <div className="FarmPage-container">
-      <div className="card">
+      <form className="card" onSubmit={e => { e.preventDefault(); analyze(); }}>
         <h2 className="title">🌾 {t("farmTitle")}</h2>
         <div className="form-grid">
           <input placeholder={`${t("district")} (${t("example")}: ${t("districtExample")})`} onChange={e => setForm({ ...form, location: e.target.value })} />
@@ -44,8 +45,8 @@ export default function FarmDetails() {
           <input type="number" placeholder={`${t("rainfall")} (${t("unitMm")}, ${t("example")}: 800)`} onChange={e => setForm({ ...form, rainfall: +e.target.value })} />
           <input type="number" placeholder={`${t("humidity")} (${t("unitPercent")}, ${t("example")}: 65)`} onChange={e => setForm({ ...form, humidity: +e.target.value })} />
         </div>
-        <button className="primary-btn" onClick={analyze}>{loading ? t("analyzing") : t("analyzeFarm")}</button>
-      </div>
+        <button type="submit" className="primary-btn" disabled={loading}>{loading ? t("analyzing") : t("analyzeFarm")}</button>
+        </form>
 
       {result && (
         <div className={`result-card ${result.crop_suitability === "Yes" ? "success" : "error"}`}>
