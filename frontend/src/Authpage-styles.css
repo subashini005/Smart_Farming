@@ -386,7 +386,7 @@ form {
 .auth-container.active .form-box.register { visibility: visible; opacity: 1; }
 .auth-container.active .form-box.login { visibility: hidden; opacity: 0; }
 .toggle-box { z-index: 4; pointer-events: none; }
-.toggle-box::before { z-index: 0; left: 0; width: 46%; height: 100%; border-radius: 0 90px 90px 0; background: linear-gradient(145deg, #174a31, #3e9561); transition: left .65s cubic-bezier(.2,.75,.25,1), border-radius .65s ease; }
+.toggle-box::before { z-index: 0; left: 0; width: 46%; height: 100%; border-radius: 0 90px 90px 0; background: linear-gradient(145deg, rgba(23,74,49,.78), rgba(62,149,97,.7)), url("https://images.unsplash.com/photo-1492496913980-501348b61469?auto=format&fit=crop&w=1200&q=80") center/cover; transition: left .65s cubic-bezier(.2,.75,.25,1), border-radius .65s ease; }
 .auth-container.active .toggle-box::before { left: 54%; border-radius: 90px 0 0 90px; }
 .toggle-panel { z-index: 1; pointer-events: auto; }
 @keyframes authEntrance { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -402,4 +402,13 @@ form {
   .auth-container.active .toggle-panel.toggle-left { left: -100%; }
   .toggle-panel.toggle-right { right: -100%; left: auto; }
   .auth-container.active .toggle-panel.toggle-right { right: 0; }
+}
+
+.toggle-panel.toggle-left {
+  transition: left .6s ease-in-out, opacity .2s ease, visibility 0s linear .6s;
+}
+.auth-container.active .toggle-panel.toggle-left {
+  opacity: 0;
+  visibility: hidden;
+  transition: left .6s ease-in-out, opacity .2s ease, visibility 0s;
 }

@@ -7,7 +7,7 @@ const {
   markUserVerified,
   updateUserById,
 } = require("../db");
-const transporter = require("../mail");
+const { sendEmail } = require("../mail");
 const {
   getOtpByUserId,
   insertOtp,
@@ -59,8 +59,7 @@ exports.signup = async (req, res) => {
     const otp = generateOTP();
     await insertOtp({ userId: user.userId, otp });
 
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
+    await sendEmail({
       to: email,
       subject: "Verify your email",
       text: `Your OTP is ${otp}. It is valid for 5 minutes. Thank you for signing up.`,
@@ -163,8 +162,7 @@ exports.forgotPassword = async (req, res) => {
     const otp = generateOTP();
     await insertOtp({ userId: user.userId, otp });
     await updateUserById(user.userId, { validatedAt: 0 });
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
+    await sendEmail({
       to: user.email,
       subject: "Password Reset OTP",
       text: `Your password reset OTP is ${otp}. It is valid for 5 minutes.`,
